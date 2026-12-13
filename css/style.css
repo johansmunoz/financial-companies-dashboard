@@ -227,3 +227,40 @@ tbody tr:last-child td {
   grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
   gap: 20px;
 }
+
+/* Cambio de año*/
+/* ------------------------------
+   YEAR NAVIGATION
+------------------------------ */
+
+.year-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.year-btn {
+    background: #003366;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s ease;
+}
+
+.year-btn:hover {
+    background: #00509e;
+}
+
+#year-selector {
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    min-width: 120px;
+    text-align: center;
+}

@@ -1,3 +1,11 @@
+
+/* ============================================================
+   Variables globales para cambio entre años
+   Global variables for change between years
+============================================================ */
+let allQuarters = [];
+let availableYears = [];
+let selectedYear = null;
 /* ============================================================
    1. FORMATEO DE VALORES (igual al que ya tienes)
 ============================================================ */
@@ -45,7 +53,12 @@ async function loadCompanyData(companySlug) {
 
     renderCompanyHeader(data.company);
     renderKPIs(data.kpis);
-    renderQuartersTable(data.quarters);
+    /*renderQuartersTable(data.quarters);*/
+    /*----recently---*/
+    allQuarters = data.quarters;
+
+    initializeYearNavigation(allQuarters);
+    /*----recently^^^^---*/
 
   } catch (error) {
     console.error("Error cargando empresa:", error);
@@ -127,6 +140,105 @@ function renderQuartersTable(quarters) {
 /* ============================================================
    7. INICIALIZACIÓN AUTOMÁTICA
 ============================================================ */
+/*New code for change between years*/
+function initializeYearNavigation(quarters) {
+
+  availableYears = [...new Set(
+    quarters.map(q => q.period.split(" ")[1])
+  )];
+
+  availableYears.sort();
+
+  selectedYear = availableYears[availableYears.length - 1];
+
+  populateYearSelector();
+
+  renderSelectedYear();
+}
+
+function populateYearSelector() {
+
+  const selector =
+    document.getElementById("year-selector");
+
+  selector.innerHTML = "";
+
+  availableYears.forEach(year => {
+
+    const option = document.createElement("option");
+
+    option.value = year;
+    option.textContent = year;
+
+    if (year === selectedYear) {
+      option.selected = true;
+    }
+
+    selector.appendChild(option);
+  });
+
+  selector.addEventListener("change", e => {
+
+    selectedYear = e.target.value;
+
+    renderSelectedYear();
+  });
+
+  document.getElementById("prev-year")
+    .addEventListener("click", showPreviousYear);
+
+  document.getElementById("next-year")
+    .addEventListener("click", showNextYear);
+}
+
+function showPreviousYear() {
+
+  const index =
+    availableYears.indexOf(selectedYear);
+
+  if (index > 0) {
+
+    selectedYear =
+      availableYears[index - 1];
+
+    updateSelector();
+
+    renderSelectedYear();
+  }
+}
+
+function showNextYear() {
+
+  const index =
+    availableYears.indexOf(selectedYear);
+
+  if (index < availableYears.length - 1) {
+
+    selectedYear =
+      availableYears[index + 1];
+
+    updateSelector();
+
+    renderSelectedYear();
+  }
+}
+
+function updateSelector() {
+
+  document.getElementById("year-selector")
+    .value = selectedYear;
+}
+
+function renderSelectedYear() {
+
+  const filteredQuarters =
+    allQuarters.filter(q =>
+      q.period.endsWith(selectedYear)
+    );
+
+  renderQuartersTable(filteredQuarters);
+}
+/*New code for change between years^^^^*/
 document.addEventListener("DOMContentLoaded", () => {
   const company = getCompanyFromURL();
 
